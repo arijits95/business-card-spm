@@ -15,4 +15,14 @@ public struct BusinessCardModel: Sendable {
     let website: String
     let address: String
     let logoURL: URL
+    
+    public init(name: String, title: String, phoneNumber: String, email: String, website: String, address: String, logoURL: URL) {
+        self.name = name
+        self.title = title
+        self.phoneNumber = phoneNumber
+        self.email = email
+        self.website = website
+        self.address = address
+        self.logoURL = logoURL
+    }
 }

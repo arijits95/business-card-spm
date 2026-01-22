@@ -1,6 +1,6 @@
 import SwiftUI
 
-public struct BusinessCardView {
+public struct BusinessCardView: View {
     
     private var model: BusinessCardModel
     
@@ -11,7 +11,7 @@ public struct BusinessCardView {
     }
     
     public var body: some View {
-        VStack {
+        VStack(spacing: 25) {
             BusinessCardHeaderView(
                 name: model.name,
                 title: model.title,
@@ -24,6 +24,8 @@ public struct BusinessCardView {
                 address: model.address
             )
         }
+        .fixedSize(horizontal: true, vertical: true)
+        .padding()
     }
 }
 
@@ -35,6 +37,7 @@ struct BusinessCardHeaderView: View {
     
     var body: some View {
         HStack {
+            Spacer()
             VStack {
                 Text(
                     name
@@ -49,6 +52,8 @@ struct BusinessCardHeaderView: View {
                     .subheadline
                 )
             }
+            Spacer()
+            Spacer()
             AsyncImage(
                 url: logoURL
             ) { image in
@@ -64,6 +69,7 @@ struct BusinessCardHeaderView: View {
                 width: 60,
                 height: 60
             )
+            Spacer()
         }
     }
 }
@@ -76,8 +82,8 @@ struct BusinessCardFooterView: View {
     let address: String
     
     var body: some View {
-        HStack {
-            VStack {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 10) {
                 ResourceAddressView(
                     image: Image(
                         systemName: "phone"
@@ -91,7 +97,8 @@ struct BusinessCardFooterView: View {
                     address: address
                 )
             }
-            VStack {
+            Spacer()
+            VStack(alignment: .leading, spacing: 10) {
                 ResourceAddressView(
                     image: Image(
                         systemName: "envelope"
@@ -100,7 +107,7 @@ struct BusinessCardFooterView: View {
                 )
                 ResourceAddressView(
                     image: Image(
-                        systemName: "website"
+                        systemName: "globe"
                     ),
                     address: website
                 )
@@ -123,4 +130,15 @@ struct ResourceAddressView: View {
             )
         }
     }
+}
+
+#Preview {
+    BusinessCardView(model: BusinessCardModel(
+        name: "John Doe",
+        title: "Software Engineer",
+        phoneNumber: "123-456-7890",
+        email: "johndoe@gmail.com",
+        website: "www.johndoe.com",
+        address: "123 Main St, Anytown, USA",
+        logoURL: URL(string: "https://img.icons8.com/color/1200/link.jpg")!))
 }
