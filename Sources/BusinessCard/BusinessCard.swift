@@ -26,6 +26,10 @@ public struct BusinessCardView: View {
         }
         .fixedSize(horizontal: true, vertical: true)
         .padding()
+        .background(
+            RoundedRectangle(cornerRadius: 5).fill(.white)
+                .shadow(radius: 5)
+        )
     }
 }
 
